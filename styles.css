@@ -1,0 +1,104 @@
+/* Custom CSS for Simpli Namdharis Website */
+
+/* 1. CSS VARIABLES (Color Palette) */
+:root {
+    --primary-green: #4CAF50; /* Fresh Green */
+    --accent-orange: #FF9800; /* Earthy/Produce Accent */
+    --text-color: #333;
+    --dark-bg: #212529;
+    --light-bg: #f8f9fa;
+}
+
+/* 2. BASE STYLES */
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    background-color: var(--light-bg);
+}
+
+/* 3. BOOTSTRAP OVERRIDES (Using Custom Colors) */
+/* This changes primary buttons, backgrounds, and text colors to the custom green */
+.btn-primary, .bg-primary, .text-primary {
+    --bs-primary: var(--primary-green) !important;
+    background-color: var(--primary-green) !important;
+    border-color: var(--primary-green) !important;
+    color: white !important; /* Ensure text remains white on green */
+}
+
+/* Custom class for the accent color used on CTAs and highlights */
+.btn-accent {
+    background-color: var(--accent-orange) !important;
+    border-color: var(--accent-orange) !important;
+    color: white !important;
+}
+
+.text-accent {
+    color: var(--accent-orange) !important;
+}
+
+
+/* 4. HOMEPAGE SPECIFIC STYLING */
+
+/* Hero Section (Positioning and Design) */
+.hero-section {
+    /* Replace this URL with an actual image of fresh produce */
+    background: url('https://via.placeholder.com/1600x600/4CAF50/FFFFFF?text=Vibrant+Fresh+Produce') no-repeat center center/cover;
+    height: 60vh; /* Viewport Height */
+    min-height: 400px;
+    position: relative;
+}
+
+/* Overlay to make text readable on the background image */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4); /* Dark overlay */
+    z-index: 1;
+}
+
+.hero-section > div {
+    z-index: 2; /* Bring content above the overlay */
+}
+
+/* Prominent Hours Block (Positioning and Design) */
+.hours-block {
+    background-color: var(--accent-orange);
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+    margin-top: -80px; /* Pull it up into the section above for emphasis */
+    z-index: 5;
+    position: relative;
+}
+
+/* 5. PRODUCT/GALLERY SPECIFIC STYLING (Cards) */
+
+.product-card {
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08); /* Subtle shadow for depth */
+    transition: transform 0.3s ease; /* Smooth hover effect */
+}
+
+.product-card:hover {
+    transform: translateY(-5px); /* Lift card on hover */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.product-card .card-img-top {
+    height: 200px;
+    object-fit: cover; /* Ensures images fill the space without stretching */
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.gallery-item {
+    transition: opacity 0.3s;
+}
+
+.gallery-item:hover {
+    opacity: 0.85;
+}
